@@ -11,9 +11,9 @@ struct Colorize {
 
 impl Colorize {
     fn new() -> Colorize {
-        let theme_list = kitty_theme_folder(Box::new(Kitty {}));
+        let theme_list = kitty_theme_folder(Box::new(Kitty {})).expect("Failed to list theme");
         Colorize {
-            kitty_themes: theme_list.unwrap(),
+            kitty_themes: theme_list,
         }
     }
 }

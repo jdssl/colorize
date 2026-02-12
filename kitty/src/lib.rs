@@ -114,8 +114,10 @@ pub fn kitty_theme_change(cmd: Box<dyn Commands>, theme_name: String) -> Result<
 
 /// Return a themes list
 pub fn kitty_theme_folder(cmd: Box<dyn Commands>) -> Result<Vec<String>, String> {
-    let theme_folder = cmd.get_themes_path_from_colorize_file();
-    cmd.list_themes_from_folder(theme_folder.unwrap())
+    let theme_folder = cmd
+        .get_themes_path_from_colorize_file()
+        .expect("Failed to get path");
+    cmd.list_themes_from_folder(theme_folder)
 }
 
 pub fn colorize_file(cmd: Box<dyn Commands>) -> Result<String, String> {
